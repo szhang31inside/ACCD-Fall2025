@@ -1,0 +1,792 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Algorithmic Divination | Lisa Zhang</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #09090b;
+            color: #e8e8eb;
+            font-family: "Inter", sans-serif;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .container {
+            width: min(calc(100% - 48px), 1120px);
+            margin: 0 auto;
+        }
+
+        header {
+            padding: 76px 0 56px;
+            border-bottom: 1px solid #2b2b30;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-size: clamp(36px, 6vw, 66px);
+            font-weight: 700;
+            letter-spacing: -0.045em;
+            line-height: 1.15;
+            margin: 0 0 18px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #aaaab4;
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            margin: 64px 0 28px;
+        }
+
+        p {
+            margin: 0 0 16px;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        a {
+            color: #e8e8eb;
+            text-underline-offset: 4px;
+        }
+
+        a:hover {
+            color: #ffffff;
+        }
+
+        .section-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding-bottom: 12px;
+            margin: 36px 0 18px;
+            border-bottom: 1px solid #2b2b30;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .section-label span:last-child {
+            color: #aaaab4;
+            text-align: right;
+            font-weight: 400;
+        }
+
+        .project-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            margin-bottom: 18px;
+        }
+
+        .process-desc,
+        .doc-space {
+            background: #141416;
+            border: 1px solid #2b2b30;
+            padding: clamp(20px, 3vw, 36px);
+            margin: 18px 0 40px;
+            color: #d2d2d9;
+        }
+
+        .video-wrapper {
+            width: 100%;
+            max-width: 1040px;
+            aspect-ratio: 16 / 9;
+            margin: 24px auto 40px;
+        }
+
+        .video-wrapper iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 4px;
+        }
+
+        /* FIVE-DAY TESTING */
+
+        .testing-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 16px;
+            align-items: start;
+            margin: 24px 0 40px;
+        }
+
+        .testing-item {
+            min-width: 0;
+        }
+
+        .testing-item a {
+            display: block;
+            text-decoration: none;
+        }
+
+        .testing-item img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid #2b2b30;
+            border-radius: 4px;
+            transition: opacity 0.2s ease;
+        }
+
+        .testing-item img:hover {
+            opacity: 0.8;
+        }
+
+        .day-label {
+            font-size: 11px;
+            font-weight: 500;
+            color: #aaaab4;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .concept-statement {
+            text-align: center;
+            font-size: clamp(18px, 3vw, 28px);
+            line-height: 1.7;
+            letter-spacing: -0.025em;
+            padding: 30px 20px;
+            margin-bottom: 30px;
+        }
+
+        .download-link {
+            display: block;
+            padding: 18px 0;
+            border-bottom: 1px solid #2b2b30;
+            text-decoration: none;
+        }
+
+        .download-link:hover {
+            color: #aaaab4;
+        }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            border-top: 1px solid #2b2b30;
+            margin-top: 80px;
+            padding: 28px 0 48px;
+            font-size: 12px;
+            color: #aaaab4;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        @media (max-width: 900px) {
+
+            .testing-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .container {
+                width: calc(100% - 32px);
+            }
+
+            header {
+                padding: 48px 0 36px;
+                margin-bottom: 32px;
+            }
+
+            h2 {
+                font-size: 24px;
+                margin-top: 48px;
+            }
+
+            .section-label {
+                font-size: 10px;
+                gap: 12px;
+            }
+
+            .process-desc,
+            .doc-space {
+                padding: 20px;
+                margin-bottom: 32px;
+            }
+
+            .testing-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <!-- HEADER -->
+
+    <header>
+
+        <h1>Algorithmic Divination</h1>
+
+        <div class="subtitle">
+            A Nightly Ritual of Divination and Self-Reflection
+        </div>
+
+    </header>
+
+
+    <!-- 01 INTRODUCTION -->
+
+    <section id="introduction">
+
+        <div class="section-label">
+            <span>01 — Introduction</span>
+            <span>Project Concept</span>
+        </div>
+
+        <img
+            class="project-image"
+            src="0.png"
+            alt="Algorithmic Divination final project"
+        >
+
+        <div class="doc-space">
+
+            <p>
+                This project explores how traditional divination
+                can be reinterpreted through machine-generated
+                language. Using the I Ching as the training
+                material for a language model, I designed a
+                nightly ritual that combines algorithmic
+                randomness, personal reflection, and the
+                physical environment. The experience encourages
+                the participant to reflect on the present
+                before going to sleep.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- SYSTEM DIAGRAM -->
+
+    <section id="system-diagram">
+
+        <div class="section-label">
+            <span>System Diagram</span>
+            <span>Illustrated in Figma</span>
+        </div>
+
+        <img
+            class="project-image"
+            src="1.png"
+            alt="Algorithmic Divination system diagram"
+        >
+
+        <div class="process-desc">
+
+            <p>
+                The system combines light detection, emotional
+                state, a personal question, and the timestamp
+                to generate a random seed. The seed determines
+                the selection of a hexagram and influences
+                the generation of text. After receiving a
+                reading, the participant records a personal
+                reflection and their level of belief. Each
+                saved journal entry becomes a star in a
+                digital archive.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- 02 VIDEO DEMONSTRATION -->
+
+    <section id="demonstration">
+
+        <div class="section-label">
+            <span>02 — Video Demonstration</span>
+            <span>Final Experience</span>
+        </div>
+
+        <div class="video-wrapper">
+
+            <iframe
+                src="https://www.youtube.com/embed/ShDl5MUFEYU"
+                title="Algorithmic Divination — Video Demonstration"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+
+        </div>
+
+    </section>
+
+
+    <!-- 03 TRAINING -->
+
+    <section id="training">
+
+        <h2>03 — Training</h2>
+
+
+        <!-- STAGE 1 -->
+
+        <div class="section-label">
+            <span>Stage 1 — Text Selection</span>
+            <span>Dataset</span>
+        </div>
+
+        <img
+            class="project-image"
+            src="2.png"
+            alt="The I Ching translated by James Legge"
+        >
+
+        <div class="process-desc">
+
+            <p>
+                I chose the I Ching, also known as the Book
+                of Changes, as my training material because
+                of its symbolic language and openness to
+                interpretation. Its 64 hexagrams provide an
+                existing structure for divination. The language
+                also allows different meanings to emerge
+                depending on the reader's personal circumstances.
+            </p>
+
+            <p>
+                Text source:
+                <a
+                    href="https://tianmu.org/good-work-library/confucian/general-texts/the-i-ching-james-legge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    The I Ching — James Legge Translation
+                </a>
+            </p>
+
+        </div>
+
+
+        <!-- STAGE 2 -->
+
+        <div class="section-label">
+            <span>Stage 2 — Data Preparation</span>
+            <span>Python</span>
+        </div>
+
+        <div class="process-desc">
+
+            <p>
+                I extracted the English text from the online source.
+            </p>
+
+        </div>
+
+
+        <!-- STAGE 3 -->
+
+        <div class="section-label">
+            <span>Stage 3 — Model Training</span>
+            <span>Character-Level GPT</span>
+        </div>
+
+        <img
+            class="project-image"
+            src="3.png"
+            alt="Language model training"
+        >
+
+        <div class="process-desc">
+
+            <p>
+                Using the model provided in the classroom
+                repository, I trained a language model with
+                approximately 2.71 million parameters for
+                2,000 iterations.
+            </p>
+
+        </div>
+
+
+        <!-- STAGE 4 -->
+
+        <div class="section-label">
+            <span>Stage 4 — Terminal Prototype</span>
+            <span>Algorithmic Oracle</span>
+        </div>
+
+        <img
+            class="project-image"
+            src="4.png"
+            alt="Terminal-based divination prototype"
+        >
+
+        <div class="process-desc">
+
+            <p>
+                I developed an initial divination tool in
+                the terminal. The system randomly selects
+                one of the 64 hexagrams and uses an
+                associated keyword as the starting point
+                for text generation. This allowed me to
+                combine the existing symbolic structure
+                of the I Ching with the probabilistic
+                behavior of the language model.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- 04 RITUAL -->
+
+    <section id="ritual">
+
+        <h2>04 — Ritual</h2>
+
+
+        <!-- STAGE 1 -->
+
+        <div class="section-label">
+            <span>Stage 1 — Initial Web Interface</span>
+            <span>Interface Development</span>
+        </div>
+
+        <img
+            class="project-image"
+            src="5.png"
+            alt="Initial algorithmic oracle web interface"
+        >
+
+        <div class="process-desc">
+
+            <p>
+                I moved the divination tool from the terminal
+                into a web interface. The initial
+                version allowed the participant to enter a
+                question and receive a hexagram, associated
+                keywords, and machine-generated text.
+                Since the generated passages were sometimes
+                difficult to understand, I later introduced
+                a predefined symbolic interpretation to
+                provide additional context.
+            </p>
+
+        </div>
+
+
+        <!-- STAGE 2 -->
+
+        <div class="section-label">
+            <span>Stage 2 — Acknowledging the Present</span>
+            <span>Emotional Input</span>
+        </div>
+
+        <img
+            class="project-image"
+            src="6.png"
+            alt="Emotional state selection"
+        >
+
+        <div class="process-desc">
+
+            <p>
+                Before entering a question, the participant
+                selects their current emotional state.
+                I introduced this step to encourage a moment
+                of self-awareness before receiving a reading.
+                The selected emotion contributes to the
+                random seed, changing the conditions of
+                generation without the model interpreting
+                the emotion itself.
+            </p>
+
+        </div>
+
+
+        <!-- STAGE 3 -->
+
+        <div class="section-label">
+            <span>Stage 3 — Connecting to the Physical World</span>
+            <span>Ambient Light Detection</span>
+        </div>
+
+        <img
+            class="project-image"
+            src="7.png"
+            alt="Ambient light detection"
+        >
+
+        <div class="process-desc">
+
+            <p>
+                I designed the experience as a personal
+                ritual before sleep. To connect the digital
+                system with the physical environment, the
+                participant begins by dimming the lights.
+                The computer's camera measures relative
+                brightness and unlocks the ritual once the
+                light remains below the required threshold
+                for three seconds.No camera images or videos are saved.
+            </p>
+
+        </div>
+
+
+        <!-- RITUAL PROCESS -->
+
+        <div class="section-label">
+            <span>Ritual Process</span>
+            <span>Before Sleep</span>
+        </div>
+
+        <div class="doc-space">
+
+            <p>
+                The ritual takes place at night in a quiet,
+                personal space. The participant dims the
+                lights, acknowledges their emotional state,
+                enters a question, and receives a divination
+                reading. They then write a journal entry
+                reflecting on the experience and record
+                how much they believe in the reading.
+                Saving the entry releases it into a
+                digital night sky, bringing the ritual
+                to an end.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- 05 FIVE-DAY TESTING -->
+
+    <section id="testing">
+
+        <h2>05 — Testing & Data Collection</h2>
+
+        <div class="section-label">
+            <span>Five-Day Self-Testing</span>
+            <span>Personal Journal</span>
+        </div>
+
+        <div class="testing-grid">
+
+            <div class="testing-item">
+
+                <div class="day-label">Day 01</div>
+
+                <a href="8.1.png" target="_blank" rel="noopener">
+                    <img
+                        src="8.1.png"
+                        alt="Day 01 divination record"
+                    >
+                </a>
+
+            </div>
+
+            <div class="testing-item">
+
+                <div class="day-label">Day 02</div>
+
+                <a href="8.2.png" target="_blank" rel="noopener">
+                    <img
+                        src="8.2.png"
+                        alt="Day 02 divination record"
+                    >
+                </a>
+
+            </div>
+
+            <div class="testing-item">
+
+                <div class="day-label">Day 03</div>
+
+                <a href="8.3.png" target="_blank" rel="noopener">
+                    <img
+                        src="8.3.png"
+                        alt="Day 03 divination record"
+                    >
+                </a>
+
+            </div>
+
+            <div class="testing-item">
+
+                <div class="day-label">Day 04</div>
+
+                <a href="8.4.png" target="_blank" rel="noopener">
+                    <img
+                        src="8.4.png"
+                        alt="Day 04 divination record"
+                    >
+                </a>
+
+            </div>
+
+            <div class="testing-item">
+
+                <div class="day-label">Day 05</div>
+
+                <a href="8.5.png" target="_blank" rel="noopener">
+                    <img
+                        src="8.5.png"
+                        alt="Day 05 divination record"
+                    >
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- 06 FINAL OUTCOME -->
+
+    <section id="final-outcome">
+
+        <h2>06 — Final Outcome</h2>
+
+        <div class="section-label">
+            <span>An Archive of Nights</span>
+            <span>Final Experience</span>
+        </div>
+
+        <img
+            class="project-image"
+            src="11.png"
+            alt="Interactive night sky journal archive"
+        >
+
+        <div class="process-desc">
+
+            <p>
+                Inspired by the way Are.na, I designed
+                a digital archive in which each saved
+                journal entry becomes a star. The brightness
+                and size of each star are influenced by
+                the participant's recorded level of belief.
+                Previous entries can be revisited by
+                selecting their corresponding stars.
+                Over time, the night sky becomes a personal
+                archive of thoughts and reflections.
+            </p>
+
+
+    </section>
+
+
+    <!-- 07 REFLECTION -->
+
+    <section id="reflection">
+
+        <h2>07 — Reflection</h2>
+
+        <div class="doc-space">
+
+            <p>
+                Through this project, I became interested
+                in the relationship between machine-generated
+                language and human interpretation. Although
+                the model does not understand the participant's
+                question, the symbolic structure and the
+                surrounding ritual provide a context in
+                which the reading can be interpreted.
+                Instead of focusing on the accuracy of
+                divination, I wanted to explore how
+                uncertainty and ambiguity could become
+                part of a personal reflective practice.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- 08 TECHNICAL DELIVERABLES -->
+
+    <section id="technical">
+
+        <h2>08 — Technical Deliverables</h2>
+
+        <div class="section-label">
+            <span>Model & Source Code</span>
+            <span>Downloads</span>
+        </div>
+
+        <a
+            class="download-link"
+            href="model.pt"
+            download
+        >
+            Trained Language Model — model.pt
+        </a>
+
+        <a
+            class="download-link"
+            href="source-code.zip"
+            download
+        >
+            Algorithmic Divination — Source Code
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <span>Lisa Zhang</span>
+        <span>Creative Technology 3</span>
+
+    </footer>
+
+</main>
+
+</body>
+</html>
