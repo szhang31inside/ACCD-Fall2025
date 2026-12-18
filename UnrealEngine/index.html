@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Virtual Materiality | Lisa Zhang</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #09090b;
+            color: #e8e8eb;
+            font-family: "Inter", sans-serif;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .container {
+            width: min(calc(100% - 48px), 1120px);
+            margin: 0 auto;
+        }
+
+        header {
+            padding: 76px 0 56px;
+            border-bottom: 1px solid #2b2b30;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-size: clamp(36px, 6vw, 66px);
+            font-weight: 700;
+            letter-spacing: -0.045em;
+            line-height: 1.15;
+            margin: 0 0 18px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #aaaab4;
+        }
+
+        .section-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding-bottom: 12px;
+            margin: 36px 0 18px;
+            border-bottom: 1px solid #2b2b30;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .section-label span:last-child {
+            color: #aaaab4;
+            font-weight: 400;
+        }
+
+        .intro {
+            color: #d2d2d9;
+            margin-bottom: 60px;
+        }
+
+        .intro p {
+            max-width: 850px;
+            margin: 0;
+        }
+
+        .material {
+            margin-bottom: 64px;
+        }
+
+        .material-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        figure {
+            margin: 0;
+            min-width: 0;
+        }
+
+        .material-preview img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+
+        .graph img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid #2b2b30;
+            border-radius: 4px;
+            transition: opacity 0.2s ease;
+        }
+
+        .graph img:hover {
+            opacity: 0.75;
+        }
+
+        figcaption {
+            margin-top: 12px;
+            font-size: 11px;
+            color: #aaaab4;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            border-top: 1px solid #2b2b30;
+            margin-top: 80px;
+            padding: 28px 0 48px;
+            font-size: 12px;
+            color: #aaaab4;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        @media (max-width: 650px) {
+
+            .container {
+                width: calc(100% - 32px);
+            }
+
+            header {
+                padding: 48px 0 36px;
+            }
+
+            .material-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .graph {
+                width: 75%;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<main class="container">
+
+
+    <!-- HEADER -->
+
+    <header>
+
+        <h1>Virtual Materiality</h1>
+
+        <div class="subtitle">
+            Material Studies in Unreal Engine
+        </div>
+
+    </header>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="intro">
+
+        <div class="section-label">
+            <span>Introduction</span>
+            <span>Project Overview</span>
+        </div>
+
+        <p>
+            This project explores how materials can be constructed
+            and manipulated in Unreal Engine. Through ten material
+            studies applied to spherical forms, I experimented with
+            color, light, texture, movement, and surface properties
+            using the Material Graph. Each study documents the
+            resulting material alongside its underlying node structure.
+        </p>
+
+    </section>
+
+
+    <!-- MATERIAL STUDIES -->
+
+    <div id="materials"></div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <span>Lisa Zhang</span>
+
+        <span>Virtual Materiality</span>
+
+    </footer>
+
+
+</main>
+
+
+<script>
+
+    const materialsContainer = document.getElementById("materials");
+
+    const materialNames = [
+        "Material 01",
+        "Material 02",
+        "Material 03",
+        "Material 04",
+        "Material 05",
+        "Material 06",
+        "Material 07",
+        "Material 08",
+        "Material 09",
+        "Material 10"
+    ];
+
+    for (let i = 1; i <= 10; i++) {
+
+        materialsContainer.innerHTML += `
+
+            <section class="material">
+
+                <div class="section-label">
+
+                    <span>${materialNames[i - 1]}</span>
+
+                    <span>Unreal Engine</span>
+
+                </div>
+
+                <div class="material-grid">
+
+                    <figure class="material-preview">
+
+                        <img
+                            src="${i}.png"
+                            alt="Material ${i} Preview"
+                        >
+
+                        <figcaption>
+                            Material Preview
+                        </figcaption>
+
+                    </figure>
+
+
+                    <figure class="graph">
+
+                        <a href="${i}.1.png" target="_blank">
+
+                            <img
+                                src="${i}.1.png"
+                                alt="Material ${i} Graph"
+                            >
+
+                        </a>
+
+                        <figcaption>
+                            Material Graph
+                        </figcaption>
+
+                    </figure>
+
+                </div>
+
+            </section>
+
+        `;
+
+    }
+
+</script>
+
+</body>
+</html>
